@@ -4,11 +4,11 @@ The design is split into one Verilog-2001 module per file. The pipeline stages a
 
 ## Included modules
 
-- [rv32i_5stage.v](rv32i_5stage.v) â€” **`rv32i_5stage`**: pipeline registers, register file, immediate generation, branch/jump resolution, memory ports, and trap reporting.
-- [rv32i_control.v](rv32i_control.v) â€” **`rv32i_control`**: opcode/funct decoding to register-write, memory, branch, jump, writeback, and ALU controls. Unsupported encodings are marked illegal.
-- [rv32i_alu.v](rv32i_alu.v) â€” **`rv32i_alu`**: 32-bit integer arithmetic, comparisons, shifts, and logic.
-- [rv32i_hazard.v](rv32i_hazard.v) â€” **`rv32i_hazard`**: detects load-use dependencies and requests a one-cycle stall.
-- [rv32i_forward.v](rv32i_forward.v) â€” **`rv32i_forward`**: selects the newest matching EX/MEM or MEM/WB register result for EX operands.
+- [rv32i_5stage.v](rv32i_5stage.v) - **`rv32i_5stage`**: pipeline registers, register file, immediate generation, branch/jump resolution, memory ports, and trap reporting.
+- [rv32i_control.v](rv32i_control.v) - **`rv32i_control`**: opcode/funct decoding to register-write, memory, branch, jump, writeback, and ALU controls. Unsupported encodings are marked illegal.
+- [rv32i_alu.v](rv32i_alu.v) - **`rv32i_alu`**: 32-bit integer arithmetic, comparisons, shifts, and logic.
+- [rv32i_hazard.v](rv32i_hazard.v) - **`rv32i_hazard`**: detects load-use dependencies and requests a one-cycle stall.
+- [rv32i_forward.v](rv32i_forward.v) - **`rv32i_forward`**: selects the newest matching EX/MEM or MEM/WB register result for EX operands.
 
 Compile all five source files together, or list them in this order: `rv32i_alu.v`, `rv32i_control.v`, `rv32i_hazard.v`, `rv32i_forward.v`, `rv32i_5stage.v`. Instantiate `rv32i_5stage` as the top-level core.
 
